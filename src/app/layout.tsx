@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
-import { Geist, Geist_Mono, Sora } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-// Self-hosted by next/font at build time, so the CSP stays font-src 'self'.
-const sora = Sora({ subsets: ["latin"], weight: ["200", "300", "400", "500"], variable: "--font-display" });
-const geist = Geist({ subsets: ["latin"], variable: "--font-body" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
+// Font files live in the repo (src/app/fonts, OFL-1.1) so builds never fetch
+// from Google Fonts, which once failed a deploy. Served from our origin, so the
+// CSP stays font-src 'self'.
+const sora = localFont({ src: "./fonts/sora.woff2", weight: "100 800", variable: "--font-display" });
+const geist = localFont({ src: "./fonts/geist.woff2", weight: "100 900", variable: "--font-body" });
+const geistMono = localFont({ src: "./fonts/geist-mono.woff2", weight: "100 900", variable: "--font-mono" });
 
 export const metadata: Metadata = {
   title: "OnlySongs",
