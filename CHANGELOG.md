@@ -4,6 +4,12 @@ Changes waiting to be released, newest first. Move a section under a version hea
 
 ## Unreleased
 
+### Fonts stored in the repo (branch `local-fonts`)
+
+- Sora, Geist and Geist Mono now load from `src/app/fonts` (OFL-1.1, license included) through `next/font/local`, so builds no longer download from Google Fonts. A failed Google Fonts download broke the `web` deploy of release #25.
+
+## Released 2026-12-04 (#25)
+
 ### Allowed hours and unlock delay (branch `unlock-delay`)
 
 - Allowed hours (formerly quiet hours) moved to the dashboard: a 24-hour bar shows the window, now, and any change waiting.
